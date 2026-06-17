@@ -1,0 +1,36 @@
+# Sample campaign spec for phish-aware.
+# Paths are resolved relative to THIS file's directory.
+# Launch is authorization-gated: see authorization.yaml + docs/AUTHORIZATION.md.
+
+name: "Q3 2026 Awareness Simulation"
+
+# Base URL recipients land on. Must point at your GoPhish phishing server.
+url: "https://phish-sim.internee.pk"
+
+group:
+  name: "Internee Staff — Pilot"
+  # Inline targets, or set this to a CSV path like "staff.csv" (with email,first_name,last_name,position).
+  targets: "staff.csv"
+
+template:
+  name: "IT Password Reset (training)"
+  subject: "Action Required: Your password expires in 24 hours"
+  html_file: "../templates/it_password_reset.html"
+
+page:
+  name: "Awareness Training Landing"
+  html_file: "../landing_pages/awareness_training.html"
+  capture_credentials: false   # keep false — we never store real credentials
+  capture_passwords: false     # MUST stay false
+  redirect_url: ""
+
+sending_profile:
+  name: "Internee Sim SMTP"
+  from_address: "IT Helpdesk <support@internee-pk-support.com>"
+  host: "smtp.example.com:587"
+  username: "sim@internee.pk"
+  # Put the real SMTP password in your environment / GoPhish UI, not in version control.
+  password: ""
+  ignore_cert_errors: true
+
+# launch_date: "2026-07-01T09:00:00+05:00"   # optional; omit to launch immediately

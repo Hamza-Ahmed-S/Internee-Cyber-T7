@@ -1,0 +1,28 @@
+# Local GoPhish for phish-aware simulations.
+#
+# Brings up the official GoPhish image. The admin UI/API is on 3333 (self-signed TLS);
+# the phishing server (where landing pages are served) is on 8080.
+#
+# Usage:
+#   cd deploy && docker compose up -d
+#   docker compose logs gophish | grep "Please login with the username admin"
+#   # ^ copy the auto-generated initial admin password from the logs on first run
+#
+# Then open https://localhost:3333, log in, and grab your API key from Account Settings.
+services:
+  gophish:
+    image: gophish/gophish:0.12.1
+    container_name: phish-aware-gophish
+    restart: unless-stopped
+    ports:
+      - "3333:3333"   # admin UI + REST API
+      - "8080:8080"   # phishing server (landing pages, tracking)
+    environment:
+      # Bind the admin server to all interfaces inside the container.
+      ADMIN_LISTEN_URL: "0.0.0.0:3333"
+      PHISH_LISTEN_URL: "0.0.0.0:8080"
+    volumes:
+      - gophish-data:/opt/gophish/  # persists campaigns, templates, the sqlite db
+
+volumes:
+  gophish-data:

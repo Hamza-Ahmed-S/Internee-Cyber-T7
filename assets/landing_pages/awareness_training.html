@@ -1,0 +1,100 @@
+<!--
+  TRAINING LANDING PAGE for phish-aware.
+
+  SAFETY: The login form below is a decoy. The password field has no name attribute and
+  GoPhish "Capture Passwords" MUST stay OFF (see assets/landing_pages/README), so no real
+  password is ever transmitted or stored. On submit, the page swaps to an educational panel
+  that teaches the recipient how to spot the phish they just fell for.
+
+  GoPhish records the click and (if Capture Credentials is on for the username only) the
+  submit event for reporting. We recommend leaving both capture options OFF — the submit
+  event is captured by the form POST regardless.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: 'Segoe UI', Arial, sans-serif; background:#0b5cab; color:#1f2937; }
+    .wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { background:#fff; width:100%; max-width:380px; border-radius:10px; padding:32px; box-shadow:0 10px 40px rgba(0,0,0,.25); }
+    .brand { font-size:20px; font-weight:700; color:#0b5cab; margin:0 0 6px; }
+    .sub { font-size:13px; color:#6b7280; margin:0 0 22px; }
+    label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; }
+    input { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; }
+    button { width:100%; margin-top:20px; padding:12px; background:#0b5cab; color:#fff; border:0; border-radius:6px; font-size:15px; font-weight:600; cursor:pointer; }
+    .lesson { display:none; }
+    .lesson.show { display:block; }
+    .login.hide { display:none; }
+    .badge { display:inline-block; background:#fee2e2; color:#b91c1c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; letter-spacing:.04em; }
+    h2 { margin:14px 0 10px; font-size:20px; color:#b91c1c; }
+    ul { margin:12px 0; padding-left:20px; }
+    li { margin:8px 0; font-size:14px; line-height:1.5; }
+    .tip { background:#ecfdf5; border-left:4px solid #059669; padding:12px 14px; border-radius:4px; font-size:14px; margin-top:16px; }
+    .foot { font-size:12px; color:#6b7280; margin-top:18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Decoy login -->
+      <form class="login" id="login" method="post" onsubmit="return reveal(event)">
+        <p class="brand">Internee.pk</p>
+        <p class="sub">Sign in to continue to your account</p>
+        <label for="username">Email</label>
+        <input id="username" name="username" type="email" autocomplete="off" required />
+        <label for="pw">Password</label>
+        <!-- No name attribute: this value is never submitted anywhere. -->
+        <input id="pw" type="password" autocomplete="off" required />
+        <button type="submit">Sign in</button>
+        <p class="foot">Protected by Internee Single Sign-On</p>
+      </form>
+
+      <!-- Educational reveal -->
+      <div class="lesson" id="lesson">
+        <span class="badge">SECURITY AWARENESS TEST</span>
+        <h2>This was a simulated phishing email.</h2>
+        <p style="font-size:14px;">
+          Good news: no harm done, and your password was <strong>never sent or stored</strong>.
+          This was an authorized Internee.pk awareness exercise. Here's how you could have
+          spotted it:
+        </p>
+        <ul>
+          <li><strong>Check the sender domain.</strong> Real Internee mail comes from
+            <code>@internee.pk</code> — not look-alikes like <code>internee-pk-support.com</code>.</li>
+          <li><strong>Beware urgency &amp; threats.</strong> "Suspended in 24 hours" or "salary delayed"
+            is pressure designed to make you act before you think.</li>
+          <li><strong>Hover before you click.</strong> The visible text and the real link destination
+            often don't match.</li>
+          <li><strong>Generic greetings</strong> ("Dear User") and small grammar slips are common tells.</li>
+          <li><strong>Never enter your password</strong> from a link in an email. Navigate to the site
+            yourself.</li>
+        </ul>
+        <div class="tip">
+          <strong>Next time, report it.</strong> Use the "Report Phish" button or forward suspicious
+          email to <code>security@internee.pk</code>. Reporting protects your colleagues too.
+        </div>
+        <p class="foot">
+          Questions? Contact the Internee.pk Security team. This message is part of an internal
+          training program — no disciplinary action results from this exercise.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function reveal(e) {
+      e.preventDefault();
+      // Clear any typed value immediately; it is never transmitted.
+      var pw = document.getElementById('pw');
+      if (pw) { pw.value = ''; }
+      document.getElementById('login').classList.add('hide');
+      document.getElementById('lesson').classList.add('show');
+      return false;
+    }
+  </script>
+</body>
+</html>

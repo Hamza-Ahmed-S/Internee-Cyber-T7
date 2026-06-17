@@ -1,0 +1,53 @@
+{
+  "name": "Q2 2026 Awareness Simulation",
+  "results": [
+    { "email": "ayesha.khan@internee.pk",  "first_name": "Ayesha",  "last_name": "Khan",   "position": "Engineering" },
+    { "email": "bilal.ahmed@internee.pk",  "first_name": "Bilal",   "last_name": "Ahmed",  "position": "Engineering" },
+    { "email": "sana.malik@internee.pk",   "first_name": "Sana",    "last_name": "Malik",  "position": "Engineering" },
+    { "email": "usman.raza@internee.pk",   "first_name": "Usman",   "last_name": "Raza",   "position": "Finance" },
+    { "email": "hira.javed@internee.pk",   "first_name": "Hira",    "last_name": "Javed",  "position": "Finance" },
+    { "email": "fahad.iqbal@internee.pk",  "first_name": "Fahad",   "last_name": "Iqbal",  "position": "HR" },
+    { "email": "zara.sheikh@internee.pk",  "first_name": "Zara",    "last_name": "Sheikh", "position": "HR" },
+    { "email": "omar.farooq@internee.pk",  "first_name": "Omar",    "last_name": "Farooq", "position": "Marketing" },
+    { "email": "nida.aslam@internee.pk",   "first_name": "Nida",    "last_name": "Aslam",  "position": "Marketing" },
+    { "email": "talha.qureshi@internee.pk","first_name": "Talha",   "last_name": "Qureshi","position": "Sales" },
+    { "email": "maria.shah@internee.pk",   "first_name": "Maria",   "last_name": "Shah",   "position": "Sales" },
+    { "email": "danish.ali@internee.pk",   "first_name": "Danish",  "last_name": "Ali",    "position": "Engineering" }
+  ],
+  "timeline": [
+    { "email": "ayesha.khan@internee.pk",   "message": "Email Sent",     "time": "2026-04-14T09:00:00Z" },
+    { "email": "bilal.ahmed@internee.pk",   "message": "Email Sent",     "time": "2026-04-14T09:00:01Z" },
+    { "email": "sana.malik@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:02Z" },
+    { "email": "usman.raza@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:03Z" },
+    { "email": "hira.javed@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:04Z" },
+    { "email": "fahad.iqbal@internee.pk",   "message": "Email Sent",     "time": "2026-04-14T09:00:05Z" },
+    { "email": "zara.sheikh@internee.pk",   "message": "Email Sent",     "time": "2026-04-14T09:00:06Z" },
+    { "email": "omar.farooq@internee.pk",   "message": "Email Sent",     "time": "2026-04-14T09:00:07Z" },
+    { "email": "nida.aslam@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:08Z" },
+    { "email": "talha.qureshi@internee.pk", "message": "Email Sent",     "time": "2026-04-14T09:00:09Z" },
+    { "email": "maria.shah@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:10Z" },
+    { "email": "danish.ali@internee.pk",    "message": "Email Sent",     "time": "2026-04-14T09:00:11Z" },
+
+    { "email": "ayesha.khan@internee.pk",   "message": "Email Opened",   "time": "2026-04-14T09:04:00Z" },
+    { "email": "bilal.ahmed@internee.pk",   "message": "Email Opened",   "time": "2026-04-14T09:06:30Z" },
+    { "email": "usman.raza@internee.pk",    "message": "Email Opened",   "time": "2026-04-14T09:08:00Z" },
+    { "email": "hira.javed@internee.pk",    "message": "Email Opened",   "time": "2026-04-14T09:12:00Z" },
+    { "email": "fahad.iqbal@internee.pk",   "message": "Email Opened",   "time": "2026-04-14T09:15:00Z" },
+    { "email": "omar.farooq@internee.pk",   "message": "Email Opened",   "time": "2026-04-14T09:20:00Z" },
+    { "email": "talha.qureshi@internee.pk", "message": "Email Opened",   "time": "2026-04-14T09:25:00Z" },
+    { "email": "maria.shah@internee.pk",    "message": "Email Opened",   "time": "2026-04-14T10:05:00Z" },
+
+    { "email": "usman.raza@internee.pk",    "message": "Clicked Link",   "time": "2026-04-14T09:09:30Z" },
+    { "email": "hira.javed@internee.pk",    "message": "Clicked Link",   "time": "2026-04-14T09:13:10Z" },
+    { "email": "talha.qureshi@internee.pk", "message": "Clicked Link",   "time": "2026-04-14T09:26:40Z" },
+    { "email": "maria.shah@internee.pk",    "message": "Clicked Link",   "time": "2026-04-14T10:06:20Z" },
+    { "email": "maria.shah@internee.pk",    "message": "Clicked Link",   "time": "2026-04-14T10:09:05Z" },
+
+    { "email": "usman.raza@internee.pk",    "message": "Submitted Data", "time": "2026-04-14T09:10:15Z" },
+    { "email": "talha.qureshi@internee.pk", "message": "Submitted Data", "time": "2026-04-14T09:27:50Z" },
+
+    { "email": "bilal.ahmed@internee.pk",   "message": "Email Reported", "time": "2026-04-14T09:07:10Z" },
+    { "email": "sana.malik@internee.pk",    "message": "Email Reported", "time": "2026-04-14T09:03:40Z" },
+    { "email": "fahad.iqbal@internee.pk",   "message": "Email Reported", "time": "2026-04-14T09:16:00Z" }
+  ]
+}
